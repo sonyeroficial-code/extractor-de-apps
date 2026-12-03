@@ -4,7 +4,6 @@ const button = document.querySelector('#submit');
 const buttonLabel = document.querySelector('#button-label');
 const result = document.querySelector('#result');
 const urlField = document.querySelector('#url');
-const keyField = document.querySelector('#access-key');
 document.querySelector('#clear-url').addEventListener('click', () => { urlField.value = ''; urlField.focus(); });
 document.querySelector('#advanced-button').addEventListener('click', (event) => {
   const target = event.currentTarget;
@@ -42,7 +41,7 @@ form.addEventListener('submit', async event => {
   try {
     const response = await fetch('/api/extract', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...(keyField.value ? {'X-Access-Key': keyField.value} : {}) },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ url, options, authorized: document.querySelector('#authorized').checked })
     });
     if (!response.ok) {

@@ -15,8 +15,8 @@ Aplicación web original con interfaz móvil en español. Permite introducir una
 - ZIP nativo sin dependencias y reporte `manifest-extraccion.json` (archivos, conteos, errores y límites).
 - Mismo dominio por defecto; recursos externos solo si están enlazados y el usuario habilita la opción.
 - DNS validado y fijado por petición: impide consultar IPs privadas y endpoints internos en las redirecciones.
-- Límites por extracción: 140 archivos, 32 MiB, 5 MiB por recurso y tiempo máximo de unos 55 segundos.
-- Clave de acceso `ACCESS_KEY` opcional para uso local, **necesaria para publicar**; límite básico de solicitudes por IP.
+- Límites por extracción: 260 archivos, 64 MiB, 8 MiB por recurso y tiempo máximo de unos 85 segundos.
+- Acceso directo desde varios dispositivos en la versión Render incluida; límite básico de solicitudes por IP.
 
 ## Ejecutar en computadora
 
@@ -33,12 +33,24 @@ Abre `http://localhost:3000` en el navegador. No hay dependencias npm externas.
 
 1. Sube esta carpeta a un repositorio GitHub propio.
 2. En Render elige **New → Blueprint** y selecciona el repositorio. El `render.yaml` configurará el servicio Node.
-3. Render creará una variable de entorno `ACCESS_KEY` aleatoria. **Conserva esa clave** y compártela solo con las personas autorizadas.
-4. Abre la URL asignada, entra a **Opciones avanzadas** e introduce la clave para poder extraer.
+3. Render configurará el servidor para funcionar directamente, sin pedir una clave en cada dispositivo.
+4. Abre la URL asignada y comienza a utilizar el extractor.
 
-También puedes crear un Web Service manual con `npm start`, Node 20+, y definir `ACCESS_KEY` en Environment. Para vender el acceso, implementa cuentas individuales, cuotas persistentes, términos de uso y cobros en un módulo separado; **esta v1.0 no trae pagos ni licencias activados**.
+También puedes crear un Web Service manual con `npm start`. Para volver a protegerlo, elimina `DISABLE_ACCESS_KEY`, define `ACCESS_KEY` en Environment y agrega un cliente que envíe esa clave. Para vender el acceso, implementa cuentas individuales, cuotas persistentes, términos de uso y cobros en un módulo separado; **esta v1.0 no trae pagos ni licencias activados**.
 
 **Vercel:** esta versión utiliza un servidor Node persistente, por lo que conviene Render/Railway/VPS. No se despliega directamente como página estática de Vercel.
+
+## Publicar en Railway sin suspensión (recomendado)
+
+Para mantener el servidor encendido utiliza el plan **Hobby** de Railway. El plan gratuito puede suspender servicios inactivos.
+
+1. Sube esta carpeta completa a un repositorio de GitHub.
+2. En Railway selecciona **New Project → Deploy from GitHub repo** y elige el repositorio.
+3. En **Variables** agrega `ACCESS_KEY` con una contraseña larga y privada.
+4. En **Settings → Networking** pulsa **Generate Domain**.
+5. Abre el dominio generado. En **Opciones avanzadas** de la aplicación escribe la misma `ACCESS_KEY`.
+
+El archivo `railway.json` incluido configura `npm start`, comprueba `/health` y reinicia el proceso si falla. No es necesario escribir una URL de API en el frontend porque la interfaz y la API se publican juntas en el mismo servidor.
 
 ## Seguridad y límites
 

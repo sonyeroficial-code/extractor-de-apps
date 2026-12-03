@@ -15,9 +15,11 @@ test('rejects private IPs and local domains', () => {
   assert.equal(isPublicIp('::ffff:127.0.0.1'), false);
 });
 test('finds common HTML resources and ignores page navigation links', () => {
-  const html = '<script src="/main-AB1.js"></script><link rel="stylesheet" href="/styles.css"><img src="/a.png" srcset="/b.webp 2x, /c.png 3x"><a href="/login">Login</a><div style="background-image:url(/bg.svg)"></div>';
-  const found = extractAssets(html, 'https://example.com/', 'html').map(x => x.url);
-  for (const name of ['main-AB1.js','styles.css','a.png','b.webp','c.png','bg.svg']) assert.ok(found.some(x => x.endsWith(name)), name);
+  const html = '<script src="/main-AB1.js"></script><script src="/assets/runtime"></script><link rel="stylesheet" href="/styles.css"><img src="/a.png" srcset="/b.webp 2x, /c.png 3x"><a href="/login">Login</a><div style="background-image:url(/bg.svg)"></div>';
+  const assets = extractAssets(html, 'https://example.com/', 'html');
+  const found = assets.map(x => x.url);
+  for (const name of ['main-AB1.js','runtime','styles.css','a.png','b.webp','c.png','bg.svg']) assert.ok(found.some(x => x.endsWith(name)), name);
+  assert.equal(assets.find(x => x.url.endsWith('/runtime')).kind, 'scripts');
   assert.ok(!found.some(x => x.endsWith('/login')));
 });
 test('finds static chunks referenced in JS and urls in CSS', () => {
