@@ -12,10 +12,12 @@ Aplicación web original con interfaz móvil en español. Permite introducir una
 - UI moderna y adaptable a celulares, sin servicios externos.
 - Extracción de HTML, JS/chunks, CSS, PNG, JPG, SVG, WEBP, fuentes, JSON/Webmanifest y medios opcionales.
 - Inspección superficial de referencias en JavaScript y CSS hasta 2 niveles.
+- Inspección de bundles JavaScript grandes (hasta 8 MiB) para encontrar imágenes, audios, fuentes y chunks declarados dentro de la aplicación.
 - ZIP nativo sin dependencias y reporte `manifest-extraccion.json` (archivos, conteos, errores y límites).
 - Mismo dominio por defecto; recursos externos solo si están enlazados y el usuario habilita la opción.
 - DNS validado y fijado por petición: impide consultar IPs privadas y endpoints internos en las redirecciones.
-- Límites por extracción: 260 archivos, 64 MiB, 8 MiB por recurso y tiempo máximo de unos 85 segundos.
+- Modo completo por defecto: imágenes, scripts, CSS, fuentes, datos, multimedia y recursos externos enlazados.
+- Límites por extracción: 500 archivos, 128 MiB, 15 MiB por recurso y tiempo máximo de unos 110 segundos.
 - Acceso directo desde varios dispositivos en la versión Render incluida; límite básico de solicitudes por IP.
 
 ## Ejecutar en computadora
