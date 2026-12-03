@@ -1,0 +1,31 @@
+SONYER WEB EXTRACTOR - VERSION REAL FUNCIONAL EN ANDROID
+
+IMPORTANTE: Abrir index.html en Acode SOLO muestra el diseño.
+Para descargar recursos necesitas el servidor Node.js incluido.
+
+INSTALAR EN TERMUX:
+1) Descarga SONYER_WEB_EXTRACTOR_FUNCIONAL.zip en Download.
+2) Abre Termux y ejecuta, uno por uno:
+
+pkg install nodejs-lts unzip -y
+termux-setup-storage
+unzip -o ~/storage/downloads/SONYER_WEB_EXTRACTOR_FUNCIONAL.zip -d ~/
+cd ~/SONYER_WEB_EXTRACTOR_FUNCIONAL
+bash INICIAR_TERMUX.sh
+
+3) Abre CHROME, no Acode, con esta URL:
+http://127.0.0.1:3000
+
+4) Pega una URL PUBLICA cuyo contenido estes autorizado a descargar,
+marca los tipos y presiona EXTRAER Y DESCARGAR ZIP.
+
+Termux debe seguir ejecutando el servidor durante la extraccion.
+Para detenerlo, vuelve a Termux y pulsa CTRL+C.
+
+Esta version NO accede a cuentas, sesiones, bases de datos privadas ni
+codigo backend. HTML, CSS, JS, PNG, SVG y otros recursos publicos
+se descargan cuando aparecen referenciados en el codigo estatico.
+No garantiza obtener todos los archivos ni una copia offline funcional.
+
+AL PUBLICAR EN INTERNET: Configura ACCESS_KEY y preferentemente
+limites de usuario / cuotas, revisa condiciones de cada sitio.

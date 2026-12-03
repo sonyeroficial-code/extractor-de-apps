@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: sonyer-web-extractor
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ACCESS_KEY
+        generateValue: true

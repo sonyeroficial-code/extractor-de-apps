@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0C17">
+<meta name="description" content="SONYER Web Extractor: analiza y descarga recursos públicos de sitios web en un ZIP.">
+<title>SONYER WEB EXTRACTOR — Archivos públicos en ZIP</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="page-glow one"></div><div class="page-glow two"></div>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Inicio SONYER Web Extractor">
+      <span class="brand-mark"><span>{</span>↧<span>}</span></span>
+      <span class="brand-name">SONYER <strong>WEB EXTRACTOR</strong><small>PUBLIC ASSET ANALYZER</small></span>
+    </a>
+    <div class="top-actions"><span class="connection"><i></i> Motor activo</span><span class="edition">EDICIÓN 1.0</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> ANÁLISIS DE RECURSOS WEB <span class="separator"></span> DESCARGA ZIP</div>
+      <h1>De cualquier enlace público<br><span>a un ZIP organizado.</span></h1>
+      <p>Analiza los recursos visibles de una página y recopila HTML, CSS, JavaScript, imágenes, SVG, fuentes y más, todo desde un solo lugar.</p>
+      <div class="tags"><span>◈ Recursos públicos</span><span>◷ Sin instalar nada</span><span>▣ Compatible con celular</span></div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel main-panel">
+        <div class="section-head"><div><div class="mini-title">NUEVA EXTRACCIÓN</div><h2>Configura el análisis</h2></div><span class="step-badge">01 / 02</span></div>
+        <form id="extract-form">
+          <label class="field-label" for="url">URL de la página web</label>
+          <div class="url-field"><span class="url-icon" aria-hidden="true">◎</span><input id="url" type="url" inputmode="url" placeholder="https://tusitio.com" maxlength="2100" required autocomplete="url"><button type="button" id="clear-url" aria-label="Limpiar URL">×</button></div>
+          <div class="helper">Solo recursos publicados y accesibles sin iniciar sesión.</div>
+          <div class="subheader"><span>Selecciona los archivos</span><span class="subtag">Opciones</span></div>
+          <div class="file-grid">
+            <label class="file-option"><input type="checkbox" name="images" checked><span class="opt-icon purple">▧</span><span><b>Imágenes</b><small>PNG, SVG, JPG, WebP</small></span><span class="toggle"></span></label>
+            <label class="file-option"><input type="checkbox" name="scripts" checked><span class="opt-icon blue">⌘</span><span><b>JavaScript</b><small>JS, módulos y chunks</small></span><span class="toggle"></span></label>
+            <label class="file-option"><input type="checkbox" name="styles" checked><span class="opt-icon orange">◈</span><span><b>Estilos</b><small>Archivos CSS</small></span><span class="toggle"></span></label>
+            <label class="file-option"><input type="checkbox" name="fonts" checked><span class="opt-icon green">Aa</span><span><b>Fuentes</b><small>WOFF, TTF, OTF</small></span><span class="toggle"></span></label>
+            <label class="file-option"><input type="checkbox" name="data" checked><span class="opt-icon pink">{ }</span><span><b>Datos públicos</b><small>JSON y Webmanifest</small></span><span class="toggle"></span></label>
+            <label class="file-option"><input type="checkbox" name="media"><span class="opt-icon cyan">▷</span><span><b>Multimedia</b><small>MP4, MP3, WebM</small></span><span class="toggle"></span></label>
+          </div>
+          <div class="advanced"><button type="button" id="advanced-button" aria-expanded="false" aria-controls="advanced-content"><span>⚙ &nbsp;Opciones avanzadas</span><span id="advanced-arrow">⌄</span></button><div id="advanced-content" hidden><label class="switch-row"><span><b>Inspección de módulos</b><small>Buscar recursos enlazados dentro de JS y CSS públicos</small></span><input type="checkbox" name="deep" checked></label><label class="switch-row"><span><b>Recursos de otros dominios</b><small>Solo si están referenciados por la página; más lento</small></span><input type="checkbox" name="external"></label><label class="field-label" for="access-key">Clave de acceso (si tu instalación la requiere)</label><input id="access-key" class="access-input" type="password" placeholder="Clave privada de tu servicio" autocomplete="off"></div></div>
+          <label class="consent"><input id="authorized" type="checkbox" required><span>Confirmo que tengo autorización para analizar y descargar estos recursos. Respetaré los derechos sobre el contenido y las condiciones del sitio.</span></label>
+          <button class="primary" type="submit" id="submit"><span class="button-icon">↧</span><span id="button-label">Extraer y descargar ZIP</span><span class="button-arrow">→</span></button>
+          <div class="form-foot"><span>⌁ Solo HTTP/HTTPS públicos</span><span>Límite: 140 archivos · 32 MB</span></div>
+        </form>
+        <section id="result" class="result" hidden aria-live="polite"></section>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel side-panel flow-panel"><div class="mini-title">FLUJO DE TRABAJO</div><h3>Simple, rápido y ordenado.</h3><div class="timeline"><div class="timeline-step"><span class="timeline-icon">01</span><div><b>Pega el enlace</b><p>Introduce la URL pública que quieres analizar.</p></div></div><div class="timeline-step"><span class="timeline-icon">02</span><div><b>Inspecciona recursos</b><p>El motor busca recursos HTML, CSS, JS e imágenes.</p></div></div><div class="timeline-step"><span class="timeline-icon">03</span><div><b>Descarga el ZIP</b><p>Recibe los archivos y un manifiesto de resultados.</p></div></div></div></section>
+        <section class="panel side-panel protection"><div class="shield-mark">♢</div><div class="mini-title">EXTRACCIÓN RESPONSABLE</div><h3>Sin acceder al servidor privado.</h3><p>Descarga únicamente recursos públicamente accesibles. No se extraen bases de datos privadas, contraseñas, sesiones ni código backend.</p><div class="limit"><span>PROTECCIONES</span><strong>DNS seguro · Límites · Sin login</strong></div></section>
+        <section class="info-note"><span>ⓘ</span><p>Una web moderna puede cargar contenido dinámicamente: el ZIP no garantiza una copia funcional ni absolutamente todos sus archivos.</p></section>
+      </aside>
+    </div>
+    <footer><span>SONYER WEB EXTRACTOR <span class="dot">·</span> v1.0</span><span>Desarrollado para investigación web autorizada</span></footer>
+  </main>
+</div>
+</body>
+</html>
