@@ -29,6 +29,16 @@ test('finds static chunks referenced in JS and urls in CSS', () => {
   assert.ok(found.includes('https://example.com/assets/logo.svg'));
   assert.equal(extractAssets('@font-face{src:url("/fonts/hi.woff2")}', 'https://example.com/main.css','styles')[0].url, 'https://example.com/fonts/hi.woff2');
 });
+test('finds assets listed inside public JSON and explicit downloads', () => {
+  const json = '{"icon":"/icons/app.png","manual":"/docs/manual.pdf"}';
+  const dataFound = extractAssets(json, 'https://example.com/manifest.json', 'data').map(x => x.url);
+  assert.ok(dataFound.includes('https://example.com/icons/app.png'));
+  assert.ok(dataFound.includes('https://example.com/docs/manual.pdf'));
+  const html = '<a href="/normal-page">Página</a><a download href="/release/app.zip">Descargar</a>';
+  const htmlFound = extractAssets(html, 'https://example.com/', 'html').map(x => x.url);
+  assert.ok(htmlFound.includes('https://example.com/release/app.zip'));
+  assert.ok(!htmlFound.includes('https://example.com/normal-page'));
+});
 test('creates safe normalized relative output names', () => {
   const seen = new Set();
   assert.equal(outputName('https://example.com/assets/a.png',seen), 'assets/a.png');
