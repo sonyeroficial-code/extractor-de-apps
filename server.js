@@ -6,8 +6,8 @@ const { extractWebsite } = require('./lib/extractor');
 
 const PORT = Number(process.env.PORT || 3000);
 const ACCESS_KEY = process.env.ACCESS_KEY || '';
-// En el celular no exponer por Wi-Fi una API sin contraseña.
-// Para Render, define ACCESS_KEY y el servicio escuchará en 0.0.0.0.
+// En Render, HOST se define como 0.0.0.0 desde render.yaml.
+// En uso local permanece limitado al propio dispositivo.
 const HOST = process.env.HOST || (ACCESS_KEY ? '0.0.0.0' : '127.0.0.1');
 const MAX_REQUEST_SIZE = 12 * 1024;
 const rateMap = new Map();
@@ -83,7 +83,6 @@ async function router(req, res) {
   }
   if (req.method === 'GET' && pathname === '/health') return json(res, 200, { ok: true, product: 'SONYER WEB EXTRACTOR' });
   if (req.method === 'POST' && pathname === '/api/extract') {
-    if (ACCESS_KEY && req.headers['x-access-key'] !== ACCESS_KEY) return json(res, 401, { error: 'Clave de acceso incorrecta' });
     if (!checkRate(getIp(req))) return json(res, 429, { error: 'Alcanzaste el límite temporal de extracciones. Inténtalo más tarde.' });
     if (active >= 2) return json(res, 503, { error: 'Hay otras extracciones en curso. Vuelve a intentarlo.' });
     let body;
@@ -116,6 +115,6 @@ const server = http.createServer((req,res) => {
 });
 if (require.main === module) server.listen(PORT, HOST, () => {
   console.log(`SONYER WEB EXTRACTOR: http://127.0.0.1:${PORT}`);
-  if (!ACCESS_KEY) console.warn('AVISO: Define ACCESS_KEY antes de publicar el servicio.');
+  if (!ACCESS_KEY) console.warn('AVISO: El servicio está funcionando sin clave de acceso.');
 });
 module.exports = { server };
