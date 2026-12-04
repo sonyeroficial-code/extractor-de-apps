@@ -101,6 +101,8 @@ async function router(req, res) {
       res.setHeader('X-Extracted-Files', String(extracted.fileCount));
       res.setHeader('X-Extracted-Size', String(extracted.totalBytes));
       res.setHeader('X-Extracted-Errors', String(extracted.report.errors.length));
+      res.setHeader('X-Browser-Mode', extracted.browser.status);
+      res.setHeader('X-Browser-Discovered', String(extracted.browser.discovered || 0));
       res.end(extracted.zip);
     } catch (error) {
       console.error('Extract failed:', String(error?.message || error).slice(0, 200));

@@ -53,13 +53,18 @@ form.addEventListener('submit', async event => {
     const count = Number(response.headers.get('X-Extracted-Files') || 0);
     const originalSize = Number(response.headers.get('X-Extracted-Size') || 0);
     const warnings = Number(response.headers.get('X-Extracted-Errors') || 0);
+    const browserStatus = response.headers.get('X-Browser-Mode') || 'off';
+    const browserDiscovered = Number(response.headers.get('X-Browser-Discovered') || 0);
     const fileName = 'extraccion-' + new URL(url).hostname.replace(/[^a-z0-9.-]/gi, '_') + '.zip';
     const objectUrl = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = objectUrl; a.download = fileName; a.style.display = 'none';
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
-    showResult('✓ ZIP generado y descarga iniciada', `${count} recursos públicos · ${bytes(originalSize)} originales · ZIP ${bytes(blob.size)}${warnings ? ' · ' + warnings + ' recursos omitidos; consulta el manifiesto' : ''}.`);
+    const browserDetail = browserStatus === 'active'
+      ? ` · Navegador activo: ${browserDiscovered} solicitudes detectadas`
+      : browserStatus === 'failed' ? ' · ADVERTENCIA: el modo navegador no pudo iniciarse' : '';
+    showResult('✓ ZIP generado y descarga iniciada', `${count} recursos públicos · ${bytes(originalSize)} originales · ZIP ${bytes(blob.size)}${browserDetail}${warnings ? ' · ' + warnings + ' recursos omitidos; consulta el manifiesto' : ''}.`, browserStatus === 'failed');
   } catch (error) {
     showResult('No se pudo completar la extracción', error?.message || 'Vuelve a intentarlo', true);
   } finally {

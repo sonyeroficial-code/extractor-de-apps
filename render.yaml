@@ -3,7 +3,7 @@ services:
     name: sonyer-web-extractor
     runtime: node
     plan: free
-    buildCommand: npm install --omit=dev
+    buildCommand: npm install --omit=dev && npx puppeteer browsers install chrome
     startCommand: npm start
     healthCheckPath: /health
     envVars:
@@ -13,3 +13,5 @@ services:
         value: 0.0.0.0
       - key: DISABLE_ACCESS_KEY
         value: "true"
+      - key: PUPPETEER_CACHE_DIR
+        value: /opt/render/project/src/node_modules/.puppeteer_cache
