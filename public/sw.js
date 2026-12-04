@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'sonyer-shell-v7';
+const CACHE = 'sonyer-shell-v8';
 const FILES = ['/', '/app.css', '/app.js', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));

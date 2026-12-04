@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { extractAssets, normalizeUrl, isPublicIp, pinnedLookup, outputName } = require('../lib/extractor');
+const { extractAssets, normalizeUrl, isPublicIp, pinnedLookup, outputName, transientDownloadError } = require('../lib/extractor');
 const { createZip, crc32 } = require('../lib/zip');
 
 test('rejects private IPs and local domains', () => {
@@ -71,4 +71,10 @@ test('pinned DNS lookup handles both Node.js lookup callback shapes', async () =
       try { assert.equal(address, '8.8.8.8'); assert.equal(family, 4); resolve(); } catch (e) { reject(e); }
     });
   });
+});
+test('retries only transient public download failures', () => {
+  assert.equal(transientDownloadError(new Error('HTTP 503')), true);
+  assert.equal(transientDownloadError(new Error('Tiempo de conexión agotado')), true);
+  assert.equal(transientDownloadError(new Error('HTTP 404')), false);
+  assert.equal(transientDownloadError(new Error('HTTP 403')), false);
 });
