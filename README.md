@@ -15,6 +15,8 @@ Aplicación web original con interfaz móvil en español. Permite introducir una
 - Inspección de bundles JavaScript grandes (hasta 15 MiB) para encontrar imágenes, audios, fuentes y chunks declarados dentro de la aplicación.
 - Inspección recursiva de JSON, Webmanifest y mapas públicos para encontrar recursos declarados dentro de ellos.
 - Incluye documentos y descargas públicas enlazadas: PDF, CSV, ZIP, APK, YAML y TXT.
+- Reconoce rutas escapadas y rutas de recursos construidas con una base dinámica común.
+- Añade MOV, M4A, AAC, FLAC, OPUS, subtítulos, TIFF, HEIC, GLTF, GLB y BIN.
 - ZIP nativo sin dependencias y reporte `manifest-extraccion.json` (archivos, conteos, errores y límites).
 - Mismo dominio por defecto; recursos externos solo si están enlazados y el usuario habilita la opción.
 - DNS validado y fijado por petición: impide consultar IPs privadas y endpoints internos en las redirecciones.

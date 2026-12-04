@@ -39,6 +39,12 @@ test('finds assets listed inside public JSON and explicit downloads', () => {
   assert.ok(htmlFound.includes('https://example.com/release/app.zip'));
   assert.ok(!htmlFound.includes('https://example.com/normal-page'));
 });
+test('normalizes escaped and runtime-base asset paths', () => {
+  const js = String.raw`const a="https:\/\/cdn.example.com\/img\/logo.webp";` + ' const b="${BASE}/audio/notice.m4a";';
+  const found = extractAssets(js, 'https://example.com/app.js', 'scripts').map(x => x.url);
+  assert.ok(found.includes('https://cdn.example.com/img/logo.webp'));
+  assert.ok(found.includes('https://example.com/audio/notice.m4a'));
+});
 test('creates safe normalized relative output names', () => {
   const seen = new Set();
   assert.equal(outputName('https://example.com/assets/a.png',seen), 'assets/a.png');
