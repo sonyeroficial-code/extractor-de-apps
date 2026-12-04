@@ -32,7 +32,7 @@ form.addEventListener('submit', async event => {
   const url = urlField.value.trim();
   const data = Object.fromEntries(new FormData(form));
   const options = {};
-  for (const item of ['images','scripts','styles','fonts','data','media','deep','external']) {
+  for (const item of ['images','scripts','styles','fonts','data','media','deep','external','browser']) {
     options[item] = form.elements.namedItem(item).checked;
   }
   button.disabled = true;

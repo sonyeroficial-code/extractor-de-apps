@@ -88,6 +88,9 @@ async function router(req, res) {
     let body;
     try { body = await readJson(req); } catch (e) { return json(res, 400, { error: e.message }); }
     if (body.authorized !== true) return json(res, 400, { error: 'Debes confirmar que tienes autorización para analizar el contenido.' });
+    if (body?.options?.browser === true && active >= 1) {
+      return json(res, 503, { error: 'El modo navegador ya está siendo utilizado. Vuelve a intentarlo.' });
+    }
     active++;
     try {
       const extracted = await extractWebsite({ website: body.url, options: body.options || {} });

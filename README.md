@@ -18,6 +18,7 @@ Aplicación web original con interfaz móvil en español. Permite introducir una
 - Reconoce rutas escapadas y rutas de recursos construidas con una base dinámica común.
 - Añade MOV, M4A, AAC, FLAC, OPUS, subtítulos, TIFF, HEIC, GLTF, GLB y BIN.
 - Reintenta automáticamente fallos temporales, prioriza IPv4 y admite respuestas comprimidas modernas.
+- Modo navegador opcional con Chromium/Puppeteer para descubrir recursos solicitados durante la carga inicial. Todas las solicitudes GET siguen pasando por la validación pública del extractor; POST, WebSocket y redes internas se bloquean.
 - ZIP nativo sin dependencias y reporte `manifest-extraccion.json` (archivos, conteos, errores y límites).
 - Mismo dominio por defecto; recursos externos solo si están enlazados y el usuario habilita la opción.
 - DNS validado y fijado por petición: impide consultar IPs privadas y endpoints internos en las redirecciones.
@@ -31,10 +32,11 @@ Requiere **Node.js 20 o superior**.
 
 ```bash
 cd sonyer-web-extractor
+npm install
 npm start
 ```
 
-Abre `http://localhost:3000` en el navegador. No hay dependencias npm externas.
+Abre `http://localhost:3000` en el navegador. La instalación descarga Puppeteer y su Chromium para el modo navegador opcional.
 
 ## Publicar en Render
 
@@ -64,7 +66,7 @@ El archivo `railway.json` incluido configura `npm start`, comprueba `/health` y 
 - El motor **no visita cuentas autenticadas**, no acepta cookies de sesión y no evade captchas ni barreras de acceso. No descubre archivos privados ni bases de datos.
 - Para evitar solicitudes a redes internas, no se admiten localhost, IPs privadas, puertos no estándar ni protocolos no HTTP(S).
 - Solo recolecta archivos con extensiones reconocidas que aparecen referenciados en recursos públicos.
-- No ejecuta el JavaScript del sitio; no tiene navegador Chromium/Playwright. Páginas que dependan de rendering dinámico pueden quedar parcialmente capturadas.
+- El modo normal no ejecuta JavaScript. Si activas **Modo navegador ocasional**, Chromium ejecuta solamente la carga pública inicial para descubrir más recursos; las solicitudes privadas, POST, WebSocket y redes internas siguen bloqueadas.
 - El ZIP no necesariamente es una copia funcional offline. Las rutas absolutas, llamadas a API o recursos no descubiertos pueden seguir apuntando al sitio original.
 - El usuario debe tener derechos o autorización para descargar y reutilizar el contenido y respetar el `robots.txt`/términos aplicables.
 - Para comercialización: añade límites por usuario en almacenamiento persistente, telemetría mínima, gestión de abuso, protección DDoS y política de privacidad. El limitador actual vive en memoria del proceso y no sustituye esas protecciones.

@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const { extractAssets, normalizeUrl, isPublicIp, pinnedLookup, outputName, transientDownloadError } = require('../lib/extractor');
 const { createZip, crc32 } = require('../lib/zip');
+const { mapResourceKind } = require('../lib/browser-discovery');
 
 test('rejects private IPs and local domains', () => {
   for (const host of ['http://localhost','http://127.0.0.1','http://192.168.1.1','http://[::1]','http://169.254.169.254']) {
@@ -77,4 +78,9 @@ test('retries only transient public download failures', () => {
   assert.equal(transientDownloadError(new Error('Tiempo de conexión agotado')), true);
   assert.equal(transientDownloadError(new Error('HTTP 404')), false);
   assert.equal(transientDownloadError(new Error('HTTP 403')), false);
+});
+test('maps browser resource types without launching Chromium', () => {
+  assert.equal(mapResourceKind('image', 'image/webp'), 'images');
+  assert.equal(mapResourceKind('script', 'application/javascript'), 'scripts');
+  assert.equal(mapResourceKind('xhr', 'application/json'), 'data');
 });
